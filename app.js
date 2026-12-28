@@ -19,7 +19,7 @@ let accuracyCircle = null;
 let destinationMarker = null;
 let routeLayer = null;
 let watchId = null;
-
+let hasCenteredOnGPS = false;
 // Navigation variables
 let navigationSteps = [];
 let currentStepIndex = 0;
@@ -235,7 +235,10 @@ function updateLocation(position) {
     accuracyCircle.setRadius(accuracy);
   }
 
+  if (!hasCenteredOnGPS) {
   map.setView(myPosition, 16);
+  hasCenteredOnGPS = true;
+}
 
   statusText.textContent = "● GPS LIVE";
   statusText.style.color = "#35df9b";
