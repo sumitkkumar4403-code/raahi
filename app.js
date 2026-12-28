@@ -201,3 +201,37 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.log("Service worker error:", error));
   });
 }
+let voiceNavigation = false;
+
+function speakHindi(text) {
+  if (!("speechSynthesis" in window)) {
+    message.textContent = "Voice not supported.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "hi-IN";
+  speech.rate = 0.9;
+
+  window.speechSynthesis.speak(speech);
+}
+
+document.getElementById("voiceBtn")
+  .addEventListener("click", () => {
+
+    if (!myPosition || !window.currentDestination) {
+      message.textContent =
+        "First enable GPS and search a destination.";
+      return;
+    }
+
+    voiceNavigation = true;
+
+    speakHindi(
+      "RAAHI mein aapka swagat hai. Navigation shuru ho rahi hai."
+    );
+
+    message.textContent = "Voice navigation activated.";
+  });
