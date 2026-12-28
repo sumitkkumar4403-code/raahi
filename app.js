@@ -5,11 +5,20 @@ const accuracyText = document.getElementById("accuracy");
 const etaElement = document.getElementById("eta");
 const nextTurnElement = document.getElementById("nextTurn");
 
-const map = L.map("map").setView([22.9734, 78.6569], 5);
+const map = L.map("map", {
+  preferCanvas: true,
+  zoomAnimation: false,
+  fadeAnimation: false,
+  markerZoomAnimation: false
+}).setView([22.9734, 78.6569], 5);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors",
-  maxZoom: 19
+  maxZoom: 18,
+  updateWhenIdle: true,
+  updateWhenZooming: false,
+  keepBuffer: 1,
+  detectRetina: false
 }).addTo(map);
 
 // GPS variables
