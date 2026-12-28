@@ -1,7 +1,8 @@
 {
-  "name": "RAAHI - Live Navigation",
+  "id": "raahi-app",
+  "name": "RAAHI - Live GPS Navigation",
   "short_name": "RAAHI",
-  "description": "Live GPS tracking and navigation",
+  "description": "Live GPS tracking, destination search and navigation",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +11,22 @@
   "theme_color": "#101827",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
