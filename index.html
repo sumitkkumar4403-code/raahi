@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="RAAHI - Live GPS tracking and navigation">
+  <title>RAAHI - Your Journey</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header>
+    <div class="brand">RAAHI<span>.</span></div>
+    <div class="status" id="status">GPS Not Started</div>
+  </header>
+
+  <main>
+    <section class="search-panel">
+      <h2>Where do you want to go?</h2>
+      <div class="search-row">
+        <input id="searchInput" type="text"
+          placeholder="Search city, address or place...">
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <button id="gpsBtn" class="gps-btn">◎ Locate Me</button>
+
+      <div class="destination-info">
+        <div>
+          <small>YOUR DISTANCE</small>
+          <h2 id="distance">-- km</h2>
+        </div>
+        <div>
+          <small>GPS ACCURACY</small>
+          <h2 id="accuracy">--</h2>
+        </div>
+      </div>
+
+      <p id="message">Search a destination or start GPS tracking.</p>
+    </section>
+
+    <section id="map"></section>
+  </main>
+
+  <footer>RAAHI · Your Location. Your Journey.</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
