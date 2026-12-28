@@ -29,6 +29,7 @@ let destinationMarker = null;
 let routeLayer = null;
 let watchId = null;
 let hasCenteredOnGPS = false;
+let lastMapUpdate = 0;
 // Navigation variables
 let navigationSteps = [];
 let currentStepIndex = 0;
@@ -226,6 +227,11 @@ function updateLocation(position) {
 
   myPosition = [lat, lon];
 
+ const now = Date.now();
+
+if (now - lastMapUpdate >= 1500) {
+  lastMapUpdate = now;
+
   if (!myMarker) {
     myMarker = L.marker(myPosition)
       .addTo(map)
@@ -243,6 +249,7 @@ function updateLocation(position) {
     accuracyCircle.setLatLng(myPosition);
     accuracyCircle.setRadius(accuracy);
   }
+}
 
   if (!hasCenteredOnGPS) {
   map.setView(myPosition, 16);
